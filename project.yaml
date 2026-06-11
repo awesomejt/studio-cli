@@ -1,0 +1,22 @@
+name: studio-cli
+family: creator-studio
+description: Unified `studio` CLI — scaffolding, import/export, sync, todos, bulk ops across courses, playlists, and videos.
+repo: github.com/<owner>/studio-cli
+owner: Jason Taylor
+status: planned
+created: 2026-06-11
+language: go
+stack:
+  - go-1.x
+  - cobra
+  - viper
+binary: studio
+depends_on:
+  - repo: studio-courses
+    artifact: API contract (openapi.json)
+  - repo: studio-playlists
+    artifact: API contract (openapi.json)
+  - repo: studio-videos
+    artifact: API contract (openapi.json)
+consumed_by: []   # end-user tool
+migrated_from: course-management/cli-tool (cman)
