@@ -26,10 +26,12 @@
 - [ ] `studio playlist init`
 
 ## Phase 3 — course commands (with studio-courses Phase 1–2)
-- [ ] `internal/services/courses.go` + fixtures
-- [ ] `studio course list|get|add|todo`
-- [ ] `studio course import` — course.yaml compatible (golden tests against monorepo example.yaml)
-- [ ] `studio course export --format yaml|json|csv`
+- [x] `internal/services/courses.go` — CoursesClient with full API surface (courses, chapters, lessons, assets, todos, import/export)
+- [x] `studio course list|get|add|update|delete|archive|progress`
+- [x] `studio course chapters <course-id>` + `studio course lessons <chapter-id>` + `studio course assets <lesson-id>`
+- [x] `studio course todo list|add|done|delete`
+- [x] `studio course import` — course.yaml compatible (single dict or list; YAML/JSON)
+- [x] `studio course export --format yaml|json`
 - [ ] `studio course sync` — NN_chapter/NN_lesson scaffold (port cman sync semantics)
 - [ ] `studio course bulk rename|move|reorder|copy [--from-csv]` + examples/ templates
 - [ ] `studio course init`

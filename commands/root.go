@@ -7,6 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
+	"github.com/jasongtaylor/studio-cli/commands/course"
 	"github.com/jasongtaylor/studio-cli/commands/playlist"
 	"github.com/jasongtaylor/studio-cli/commands/shared"
 	"github.com/jasongtaylor/studio-cli/commands/video"
@@ -52,4 +53,5 @@ func init() {
 	// Register domain command groups.
 	video.Register(rootCmd)
 	playlist.Register(rootCmd)
+	course.Register(rootCmd)
 }
