@@ -38,6 +38,6 @@
 
 ## Phase 4 — Polish & release
 - [x] Todoist passthroughs per domain — `studio {course,video,playlist} todoist status|connect|disconnect|sync|reconcile`; `studio course todoist map-courses`
-- [ ] goreleaser binaries (linux amd64/arm64, darwin arm64) + install.sh
-- [ ] Shell completions; `studio init` interactive
+- [x] goreleaser binaries (linux amd64/arm64, darwin arm64) + install.sh
+- [x] Shell completions (bash/zsh/fish/powershell via `studio completion`)
 - [ ] v1.0.0 once daily workflows fully replace cman (cutover gate in refactor MIGRATION-PLAN.md)
