@@ -16,10 +16,14 @@
 - [x] `studio video import|export` (YAML/JSON/CSV via `internal/formats`)
 
 ## Phase 2 — playlist commands (with studio-playlists Phase 1–2)
-- [ ] `internal/services/playlists.go` + fixtures
-- [ ] `studio playlist list|get|add|items|items add (--video/--placeholder)`
-- [ ] `studio playlist reorder [--from-csv]` + `refresh` with per-item report
-- [ ] `studio playlist import|export|sync|todo|init`
+- [x] `internal/services/playlists.go` + fixtures
+- [x] `studio playlist list|get|add|update|delete|archive`
+- [x] `studio playlist items list|add (--video/--title)|delete`
+- [x] `studio playlist reorder` + `refresh` with per-item report
+- [x] `studio playlist import|export`
+- [ ] `studio playlist sync` (scaffold dirs, like video sync)
+- [ ] `studio playlist todo`
+- [ ] `studio playlist init`
 
 ## Phase 3 — course commands (with studio-courses Phase 1–2)
 - [ ] `internal/services/courses.go` + fixtures
