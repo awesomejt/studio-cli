@@ -32,7 +32,7 @@
 - [x] `studio course todo list|add|done|delete`
 - [x] `studio course import` — course.yaml compatible (single dict or list; YAML/JSON)
 - [x] `studio course export --format yaml|json`
-- [ ] `studio course sync` — NN_chapter/NN_lesson scaffold (port cman sync semantics)
+- [x] `studio course sync` — NN_chapter/NN_lesson scaffold; BuildCoursePlan + ApplyCourse in internal/scaffold; 6 tests
 - [ ] `studio course bulk rename|move|reorder|copy [--from-csv]` + examples/ templates
 - [ ] `studio course init`
 
