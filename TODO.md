@@ -21,7 +21,7 @@
 - [x] `studio playlist items list|add (--video/--title)|delete`
 - [x] `studio playlist reorder` + `refresh` with per-item report
 - [x] `studio playlist import|export`
-- [ ] `studio playlist sync` (scaffold dirs, like video sync)
+- [x] `studio playlist sync` (scaffold dirs via PlaylistEntry + ApplyPlaylists; 4 tests)
 - [x] `studio playlist todo`
 - [ ] `studio playlist init`
 
