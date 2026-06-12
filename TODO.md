@@ -23,7 +23,7 @@
 - [x] `studio playlist import|export`
 - [x] `studio playlist sync` (scaffold dirs via PlaylistEntry + ApplyPlaylists; 4 tests)
 - [x] `studio playlist todo`
-- [ ] `studio playlist init`
+- [x] `studio playlist init`
 
 ## Phase 3 — course commands (with studio-courses Phase 1–2)
 - [x] `internal/services/courses.go` — CoursesClient with full API surface (courses, chapters, lessons, assets, todos, import/export)
@@ -34,7 +34,7 @@
 - [x] `studio course export --format yaml|json`
 - [x] `studio course sync` — NN_chapter/NN_lesson scaffold; BuildCoursePlan + ApplyCourse in internal/scaffold; 6 tests
 - [x] `studio course bulk` — copy-course, copy-chapter, update-lessons (CSV/JSON), move-lessons (--ids, --chapter)
-- [ ] `studio course init`
+- [x] `studio course init`
 
 ## Phase 4 — Polish & release
 - [x] Todoist passthroughs per domain — `studio {course,video,playlist} todoist status|connect|disconnect|sync|reconcile`; `studio course todoist map-courses`
