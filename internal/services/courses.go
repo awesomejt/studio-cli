@@ -213,3 +213,36 @@ func (cc *CoursesClient) UpdateAsset(lessonID int, assetType, state, notes strin
 	}
 	return &a, cc.c.Put(fmt.Sprintf("/lessons/%d/assets/%s", lessonID, assetType), body, &a)
 }
+
+// LessonPatch is one entry in a bulk-update request.
+type LessonPatch struct {
+	ID              int    `json:"id"`
+	Title           string `json:"title,omitempty"`
+	Status          string `json:"status,omitempty"`
+	LessonType      string `json:"lesson_type,omitempty"`
+	DurationSeconds *int   `json:"duration_seconds,omitempty"`
+}
+
+func (cc *CoursesClient) CopyCourse(id int, title, abbreviation string) (map[string]any, error) {
+	var result map[string]any
+	body := map[string]any{"title": title, "abbreviation": abbreviation}
+	return result, cc.c.Post(fmt.Sprintf("/courses/%d/copy", id), body, &result)
+}
+
+func (cc *CoursesClient) CopyChapter(id, targetCourseID int) (map[string]any, error) {
+	var result map[string]any
+	body := map[string]any{"course_id": targetCourseID}
+	return result, cc.c.Post(fmt.Sprintf("/chapters/%d/copy", id), body, &result)
+}
+
+func (cc *CoursesClient) BulkUpdateLessons(courseID int, patches []LessonPatch) ([]map[string]any, error) {
+	var results []map[string]any
+	body := map[string]any{"updates": patches}
+	return results, cc.c.Put(fmt.Sprintf("/courses/%d/lessons/bulk", courseID), body, &results)
+}
+
+func (cc *CoursesClient) BulkMoveLessons(courseID int, lessonIDs []int, targetChapterID int) ([]map[string]any, error) {
+	var results []map[string]any
+	body := map[string]any{"lesson_ids": lessonIDs, "chapter_id": targetChapterID}
+	return results, cc.c.Post(fmt.Sprintf("/courses/%d/lessons/bulk-move", courseID), body, &results)
+}

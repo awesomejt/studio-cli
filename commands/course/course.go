@@ -36,6 +36,7 @@ func Register(parent *cobra.Command) {
 	Cmd.AddCommand(importCmd)
 	Cmd.AddCommand(exportCmd)
 	Cmd.AddCommand(syncCmd)
+	Cmd.AddCommand(bulkCmd)
 }
 
 func client() *services.CoursesClient {

@@ -33,7 +33,7 @@
 - [x] `studio course import` — course.yaml compatible (single dict or list; YAML/JSON)
 - [x] `studio course export --format yaml|json`
 - [x] `studio course sync` — NN_chapter/NN_lesson scaffold; BuildCoursePlan + ApplyCourse in internal/scaffold; 6 tests
-- [ ] `studio course bulk rename|move|reorder|copy [--from-csv]` + examples/ templates
+- [x] `studio course bulk` — copy-course, copy-chapter, update-lessons (CSV/JSON), move-lessons (--ids, --chapter)
 - [ ] `studio course init`
 
 ## Phase 4 — Polish & release
