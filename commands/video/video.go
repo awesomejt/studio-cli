@@ -34,6 +34,7 @@ func Register(parent *cobra.Command) {
 	Cmd.AddCommand(importCmd)
 	Cmd.AddCommand(exportCmd)
 	Cmd.AddCommand(syncCmd)
+	Cmd.AddCommand(videoTodoistCmd)
 }
 
 // client returns a configured VideosClient for the current command invocation.

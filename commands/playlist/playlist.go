@@ -35,6 +35,7 @@ func Register(parent *cobra.Command) {
 	Cmd.AddCommand(importCmd)
 	Cmd.AddCommand(exportCmd)
 	Cmd.AddCommand(syncCmd)
+	Cmd.AddCommand(playlistTodoistCmd)
 }
 
 func client() *services.PlaylistsClient {
