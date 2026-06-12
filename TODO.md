@@ -1,12 +1,12 @@
 # studio-cli — TODO
 
 ## Phase 0 — Bootstrap
-- [ ] Module scaffold, Cobra root, version cmd, CI (vet/lint/test/goreleaser snapshot)
-- [ ] `internal/config` — new config file + org precedence (port from cman root.go/config.go)
-- [ ] `internal/client` — REST core with org header + named-service errors
-- [ ] `internal/output` — tables + `--json`
-- [ ] `internal/project` — project.yaml with `type:` field (port project_config.go)
-- [ ] `studio config migrate` from `~/.cman.yaml`
+- [x] Module scaffold, Cobra root, version cmd, CI (vet/lint/test/goreleaser snapshot)
+- [x] `internal/config` — new config file + org precedence (port from cman root.go/config.go)
+- [x] `internal/client` — REST core with org header + named-service errors
+- [x] `internal/output` — tables + `--json`
+- [x] `internal/project` — project.yaml with `type:` field (port project_config.go)
+- [x] `studio config migrate` from `~/.cman.yaml`
 
 ## Phase 1 — video commands (with studio-videos Phase 1–2)
 - [ ] `internal/services/videos.go` + vendored contract fixtures

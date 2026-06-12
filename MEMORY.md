@@ -38,6 +38,15 @@ session start (per AGENTS.md).
 - Solo developer (Jason): Go comfortable. Container-first habits, but the CLI itself is a
   local static binary (goreleaser).
 
+## Implementation state
+
+- **2026-06-12 — Phase 0 complete.** Go module `github.com/jasongtaylor/studio-cli`, Cobra
+  root with `--org-id/--org-name/--org` global flags, `studio version`, `studio config
+  get|set|list|migrate`. `internal/config` (typed Config, Save/Load, org precedence,
+  cman migration), `internal/client` (org-header-injecting REST client, IsNotFound),
+  `internal/output` (tabwriter tables + JSON), `internal/project` (project.yaml walk-up).
+  All unit tests pass; `go vet` clean.
+
 ## Gotchas / open questions
 
 - Contract fixtures in `testdata/` must be refreshed when an app bumps `openapi.json` —
