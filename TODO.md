@@ -12,7 +12,7 @@
 - [x] `internal/services/videos.go` + vendored contract fixtures
 - [x] `studio video list|get|add|update|status|assets`
 - [x] `studio video todo` + context-aware `studio todo`
-- [ ] `internal/scaffold` plan/apply engine + `studio video sync --dry-run`
+- [x] `internal/scaffold` plan/apply engine + `studio video sync --dry-run`
 - [x] `studio video import|export` (YAML/JSON/CSV via `internal/formats`)
 
 ## Phase 2 — playlist commands (with studio-playlists Phase 1–2)
