@@ -1,0 +1,61 @@
+# goreleaser v2 config for studio CLI
+# Releases: linux/amd64, linux/arm64, darwin/arm64
+#
+# Snapshot (no tag required):
+#   goreleaser release --snapshot --clean
+#   make snapshot
+#
+# Release (requires a git tag):
+#   git tag v1.0.0 && git push origin v1.0.0
+#   goreleaser release --clean
+
+version: 2
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: studio
+    main: .
+    binary: studio
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ignore:
+      # Intel Mac not a target; remove this entry to re-enable
+      - goos: darwin
+        goarch: amd64
+    ldflags:
+      - -s -w
+      - -X github.com/jasongtaylor/studio-cli/commands.Version={{.Version}}
+      - -X github.com/jasongtaylor/studio-cli/commands.Commit={{.Commit}}
+
+archives:
+  - formats:
+      - tar.gz
+    name_template: "studio_{{.Version}}_{{.Os}}_{{.Arch}}"
+    files:
+      - README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{incpatch .Version}}-dev"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+      - "Merge pull request"
+      - "Merge branch"

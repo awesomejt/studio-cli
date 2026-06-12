@@ -7,7 +7,7 @@ LDFLAGS    := -X $(MODULE)/commands.Version=$(VERSION) -X $(MODULE)/commands.Com
 
 PLATFORMS  := linux/amd64 linux/arm64 darwin/arm64
 
-.PHONY: all build test lint clean cross
+.PHONY: all build test lint clean cross snapshot release
 
 all: build
 
@@ -32,4 +32,12 @@ cross: $(BUILD_DIR)
 	)
 
 clean:
-	rm -rf $(BUILD_DIR)
+	rm -rf $(BUILD_DIR) dist/
+
+# Build snapshot archives via goreleaser (no git tag required)
+snapshot:
+	goreleaser release --snapshot --clean
+
+# Cut a release (requires a git tag and GITHUB_TOKEN)
+release:
+	goreleaser release --clean
