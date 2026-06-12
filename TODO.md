@@ -22,7 +22,7 @@
 - [x] `studio playlist reorder` + `refresh` with per-item report
 - [x] `studio playlist import|export`
 - [ ] `studio playlist sync` (scaffold dirs, like video sync)
-- [ ] `studio playlist todo`
+- [x] `studio playlist todo`
 - [ ] `studio playlist init`
 
 ## Phase 3 — course commands (with studio-courses Phase 1–2)

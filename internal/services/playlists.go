@@ -170,3 +170,24 @@ func (pc *PlaylistsClient) Import(items []map[string]any) ([]map[string]any, err
 	var results []map[string]any
 	return results, pc.c.Post("/playlists/import", items, &results)
 }
+
+func (pc *PlaylistsClient) ListTodos(playlistID int) ([]Todo, error) {
+	params := url.Values{}
+	params.Set("entity_id", fmt.Sprintf("%d", playlistID))
+	var todos []Todo
+	return todos, pc.c.Get("/todos/", params, &todos)
+}
+
+func (pc *PlaylistsClient) CreateTodo(playlistID int, title string) (*Todo, error) {
+	var t Todo
+	return &t, pc.c.Post("/todos/", TodoCreate{EntityID: playlistID, Title: title}, &t)
+}
+
+func (pc *PlaylistsClient) ToggleTodo(todoID int, done bool) (*Todo, error) {
+	var t Todo
+	return &t, pc.c.Put(fmt.Sprintf("/todos/%d", todoID), TodoUpdate{IsCompleted: &done}, &t)
+}
+
+func (pc *PlaylistsClient) DeleteTodo(todoID int) error {
+	return pc.c.Delete(fmt.Sprintf("/todos/%d", todoID))
+}

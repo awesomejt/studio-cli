@@ -31,6 +31,7 @@ func Register(parent *cobra.Command) {
 	Cmd.AddCommand(itemsCmd)
 	Cmd.AddCommand(reorderCmd)
 	Cmd.AddCommand(refreshCmd)
+	Cmd.AddCommand(todoCmd)
 	Cmd.AddCommand(importCmd)
 	Cmd.AddCommand(exportCmd)
 }

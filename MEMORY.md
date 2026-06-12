@@ -47,6 +47,11 @@ session start (per AGENTS.md).
   `internal/output` (tabwriter tables + JSON), `internal/project` (project.yaml walk-up).
   All unit tests pass; `go vet` clean.
 
+- **2026-06-12 — Playlist todo command added.** `studio playlist todo` mirrors video
+  todos (`list`, `add`, `done`, `delete`) against the shared `/todos` API with
+  `playlist_id` decoding in the typed client. Added httptest coverage for playlist
+  todo client methods. `go test ./...`, `go vet ./...`, and `go build` pass.
+
 ## Gotchas / open questions
 
 - Contract fixtures in `testdata/` must be refreshed when an app bumps `openapi.json` —

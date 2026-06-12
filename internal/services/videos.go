@@ -20,25 +20,25 @@ type VideoAsset struct {
 
 // Video is the full video record as returned by the API.
 type Video struct {
-	ID              int          `json:"id"`
-	OrganizationID  int          `json:"organization_id"`
-	Title           string       `json:"title"`
-	ShortName       string       `json:"short_name"`
-	Slug            string       `json:"slug"`
-	Description     string       `json:"description"`
-	VideoType       string       `json:"video_type"`
-	Status          string       `json:"status"`
-	Instructors     []any        `json:"instructors"`
-	Tags            []string     `json:"tags"`
-	TargetPlatform  string       `json:"target_platform"`
-	YouTubeVideoID  string       `json:"youtube_video_id"`
-	DurationSeconds *int         `json:"duration_seconds"`
-	RelativePath    string       `json:"relative_path"`
-	PublishedAt     string       `json:"published_at"`
+	ID              int            `json:"id"`
+	OrganizationID  int            `json:"organization_id"`
+	Title           string         `json:"title"`
+	ShortName       string         `json:"short_name"`
+	Slug            string         `json:"slug"`
+	Description     string         `json:"description"`
+	VideoType       string         `json:"video_type"`
+	Status          string         `json:"status"`
+	Instructors     []any          `json:"instructors"`
+	Tags            []string       `json:"tags"`
+	TargetPlatform  string         `json:"target_platform"`
+	YouTubeVideoID  string         `json:"youtube_video_id"`
+	DurationSeconds *int           `json:"duration_seconds"`
+	RelativePath    string         `json:"relative_path"`
+	PublishedAt     string         `json:"published_at"`
 	Extra           map[string]any `json:"extra"`
-	Assets          []VideoAsset `json:"assets"`
-	CreatedAt       string       `json:"created_at"`
-	UpdatedAt       string       `json:"updated_at"`
+	Assets          []VideoAsset   `json:"assets"`
+	CreatedAt       string         `json:"created_at"`
+	UpdatedAt       string         `json:"updated_at"`
 }
 
 // VideoCreate is the request body for POST /videos/.
@@ -56,16 +56,16 @@ type VideoCreate struct {
 
 // VideoUpdate is the request body for PUT /videos/{id}.
 type VideoUpdate struct {
-	Title          string   `json:"title,omitempty"`
-	ShortName      string   `json:"short_name,omitempty"`
-	Description    string   `json:"description,omitempty"`
-	VideoType      string   `json:"video_type,omitempty"`
-	Status         string   `json:"status,omitempty"`
-	Tags           []string `json:"tags,omitempty"`
-	TargetPlatform string   `json:"target_platform,omitempty"`
-	YouTubeVideoID string   `json:"youtube_video_id,omitempty"`
-	DurationSeconds *int    `json:"duration_seconds,omitempty"`
-	RelativePath   string   `json:"relative_path,omitempty"`
+	Title           string   `json:"title,omitempty"`
+	ShortName       string   `json:"short_name,omitempty"`
+	Description     string   `json:"description,omitempty"`
+	VideoType       string   `json:"video_type,omitempty"`
+	Status          string   `json:"status,omitempty"`
+	Tags            []string `json:"tags,omitempty"`
+	TargetPlatform  string   `json:"target_platform,omitempty"`
+	YouTubeVideoID  string   `json:"youtube_video_id,omitempty"`
+	DurationSeconds *int     `json:"duration_seconds,omitempty"`
+	RelativePath    string   `json:"relative_path,omitempty"`
 }
 
 // AssetUpdate is the request body for PUT /videos/{id}/assets/{type}.
@@ -90,6 +90,7 @@ type TodoUpdate struct {
 type Todo struct {
 	ID          int    `json:"id"`
 	VideoID     int    `json:"video_id"`
+	PlaylistID  int    `json:"playlist_id"`
 	Title       string `json:"title"`
 	IsCompleted bool   `json:"is_completed"`
 	CreatedAt   string `json:"created_at"`
