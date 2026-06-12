@@ -41,3 +41,6 @@
 - [x] goreleaser binaries (linux amd64/arm64, darwin arm64) + install.sh
 - [x] Shell completions (bash/zsh/fish/powershell via `studio completion`)
 - [ ] v1.0.0 once daily workflows fully replace cman (cutover gate in refactor MIGRATION-PLAN.md)
+
+## Review follow-ups (2026-06-12, see ../REPORT.md)
+- [ ] Command-level tests under commands/ with httptest (internal/* is tested; flag wiring is not)
