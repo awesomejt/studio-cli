@@ -43,4 +43,4 @@
 - [ ] v1.0.0 once daily workflows fully replace cman (cutover gate in refactor MIGRATION-PLAN.md)
 
 ## Review follow-ups (2026-06-12, see ../REPORT.md)
-- [ ] Command-level tests under commands/ with httptest (internal/* is tested; flag wiring is not)
+- [x] Command-level tests under commands/ with httptest (internal/* is tested; flag wiring is not) (2026-06-14)
