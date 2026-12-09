@@ -1,7 +1,7 @@
 # studio-cli — TODO
 
 ## Phase 0 — Bootstrap
-- [~] Module scaffold, Cobra root, version cmd — done; **CI workflow was never added** (no .github/workflows in repo — see 2026-07-12 follow-ups)
+- [x] Module scaffold, Cobra root, version cmd, CI workflow (.github/workflows/ci.yaml)
 - [x] `internal/config` — new config file + org precedence (port from cman root.go/config.go)
 - [x] `internal/client` — REST core with org header + named-service errors
 - [x] `internal/output` — tables + `--json`
@@ -46,6 +46,6 @@
 - [x] Command-level tests under commands/ with httptest (internal/* is tested; flag wiring is not) (2026-06-14)
 
 ## Review follow-ups (2026-07-12, see ../REPORT.md)
-- [ ] Add CI workflow (vet + test + goreleaser snapshot) — Phase 0 claimed this but no .github/workflows exists
+- [x] Add CI workflow (vet + test + goreleaser check) — added .github/workflows/ci.yaml
 - [ ] README says "Status: planned" — stale; CLI is complete through Phase 4
 - [ ] Once APIs grow pagination, thread limit/offset flags through list commands
