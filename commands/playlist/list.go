@@ -8,7 +8,12 @@ import (
 	"github.com/jasongtaylor/studio-cli/internal/output"
 )
 
-var listStatus, listVisibility, listQ string
+var (
+	listStatus     string
+	listVisibility string
+	listQ          string
+	listJSON       bool
+)
 
 var listCmd = &cobra.Command{
 	Use:   "list",
@@ -17,6 +22,9 @@ var listCmd = &cobra.Command{
 		playlists, err := client().List(listStatus, listVisibility, listQ)
 		if err != nil {
 			return err
+		}
+		if listJSON {
+			return output.JSON(playlists)
 		}
 		rows := make([][]string, len(playlists))
 		for i, p := range playlists {
@@ -33,4 +41,5 @@ func init() {
 	listCmd.Flags().StringVar(&listStatus, "status", "", "Filter by status")
 	listCmd.Flags().StringVar(&listVisibility, "visibility", "", "Filter by visibility")
 	listCmd.Flags().StringVarP(&listQ, "query", "q", "", "Search title")
+	listCmd.Flags().BoolVar(&listJSON, "json", false, "Output as JSON")
 }

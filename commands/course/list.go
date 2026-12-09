@@ -8,7 +8,13 @@ import (
 	"github.com/jasongtaylor/studio-cli/internal/output"
 )
 
-var listStatus, listCategory, listPlatform, listQ string
+var (
+	listStatus   string
+	listCategory string
+	listPlatform string
+	listQ        string
+	listJSON     bool
+)
 
 var listCmd = &cobra.Command{
 	Use:   "list",
@@ -17,6 +23,9 @@ var listCmd = &cobra.Command{
 		courses, err := client().List(listStatus, listCategory, listPlatform, listQ)
 		if err != nil {
 			return err
+		}
+		if listJSON {
+			return output.JSON(courses)
 		}
 		rows := make([][]string, len(courses))
 		for i, c := range courses {
@@ -34,4 +43,5 @@ func init() {
 	listCmd.Flags().StringVar(&listCategory, "category", "", "Filter by category")
 	listCmd.Flags().StringVar(&listPlatform, "platform", "", "Filter by target platform")
 	listCmd.Flags().StringVarP(&listQ, "query", "q", "", "Search title")
+	listCmd.Flags().BoolVar(&listJSON, "json", false, "Output as JSON")
 }
