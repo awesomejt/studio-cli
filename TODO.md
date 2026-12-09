@@ -47,5 +47,5 @@
 
 ## Review follow-ups (2026-07-12, see ../REPORT.md)
 - [x] Add CI workflow (vet + test + goreleaser check) — added .github/workflows/ci.yaml
-- [ ] README says "Status: planned" — stale; CLI is complete through Phase 4
+- [x] README updated from stale "Status: planned" to reflect Phase 4 completion
 - [ ] Once APIs grow pagination, thread limit/offset flags through list commands

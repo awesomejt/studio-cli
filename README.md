@@ -17,8 +17,8 @@ prefixes, `project.yaml` context detection, and CSV/YAML/JSON shaping.
 
 | | |
 |---|---|
-| Status | planned — bootstrapped alongside studio-videos, grows one command group per app |
-| Stack | Go, Cobra, Viper |
+| Status | Complete through Phase 4 (video, playlist, course commands, sync, init, Todoist passthroughs, goreleaser, shell completions); v1.0.0 gated on monorepo cutover |
+| Stack | Go 1.27, Cobra |
 | Depends on | studio-courses/playlists/videos API contracts (OpenAPI) |
 | Binary | `studio` (config `~/.config/studio/config.yaml`, per-folder `project.yaml`) |
 
